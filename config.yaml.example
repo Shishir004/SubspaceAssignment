@@ -1,0 +1,96 @@
+# LinkedIn Configuration
+linkedin:
+  email: ""  # Override with LINKEDIN_EMAIL env var
+  password: ""  # Override with LINKEDIN_PASSWORD env var
+  base_url: "https://www.linkedin.com"
+  cookie_path: "./cookies.json"
+
+# Automation Configuration
+automation:
+  search_query:
+    job_title: "Software Engineer"
+    company: ""
+    location: "San Francisco Bay Area"
+    keywords: "Go developer"
+  
+  daily_limits:
+    connection_requests: 20  # Maximum connection requests per day
+    messages: 10  # Maximum messages per day
+  
+  message_template: "Hi {{Name}}, thanks for connecting! I'd love to learn more about your work at {{Company}}."
+  connection_note: "Hi, I'd love to connect and learn from your experience!"
+  
+  activity_hours:
+    start_hour: 9  # Start hour (0-23)
+    end_hour: 17  # End hour (0-23)
+    timezone: "UTC"
+
+# Anti-Detection Configuration
+anti_detect:
+  # Mouse Movement (Mandatory)
+  mouse_movement:
+    bezier_curves: true
+    overshoot: true
+    micro_corrections: true
+    speed_min: 0.5
+    speed_max: 2.5
+  
+  # Timing Patterns (Mandatory)
+  timing:
+    think_time_min: 2s
+    think_time_max: 8s
+    scroll_delay_min: 100ms
+    scroll_delay_max: 500ms
+    action_delay_min: 500ms
+    action_delay_max: 3s
+  
+  # Browser Fingerprint Masking (Mandatory)
+  browser_fingerprint:
+    user_agent: ""  # Leave empty for default
+    viewport_width: 1920
+    viewport_height: 1080
+    language: "en-US"
+    platform: "Win32"
+  
+  # Random Scrolling Behavior (Additional)
+  scrolling:
+    variable_speed: true
+    scroll_back_chance: 0.1  # 10% chance to scroll back
+    scroll_distance_min: 100
+    scroll_distance_max: 500
+    scroll_delay_min: 50ms
+    scroll_delay_max: 200ms
+  
+  # Realistic Typing Simulation (Additional)
+  typing:
+    keystroke_delay_min: 50ms
+    keystroke_delay_max: 200ms
+    typo_chance: 0.05  # 5% chance of typos
+    backspace_chance: 0.03  # 3% chance of backspace corrections
+    variable_rhythm: true
+  
+  # Mouse Hovering & Movement (Additional)
+  hovering:
+    enabled: true
+    hover_chance: 0.3  # 30% chance to hover
+    hover_duration_min: 200  # milliseconds
+    hover_duration_max: 800  # milliseconds
+    wandering_enabled: true
+  
+  # Rate Limiting & Throttling (Additional)
+  rate_limiting:
+    connection_cooldown_min: 30s
+    connection_cooldown_max: 120s
+    message_cooldown_min: 10s
+    message_cooldown_max: 30s
+    daily_reset_hour: 0  # Hour to reset daily limits (0-23)
+
+# Database Configuration
+database:
+  path: "./automation.db"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARN, ERROR, FATAL
+  format: "text"  # text or json
+
